@@ -1,0 +1,10 @@
+jwt:
+  secret: 1a40d96ab7902b946e3542da889568fed89f2183f7fc97ec2d47b98ec1ce9ae807cc90a928bb5082102f9e26e39af63be50f045f6df827652d4626e595dcafc2
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        enabled: false
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials RETAIN_UNIQUE
