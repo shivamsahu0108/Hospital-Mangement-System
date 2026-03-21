@@ -2,8 +2,9 @@ import { createTheme, MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import AppRoutes from "./Routes/AppRoutes";
 import { Provider } from "react-redux";
-import store from "./Store";
+import { PrimeReactProvider } from "primereact/api";
 import Store from "./Store";
+import { ModalsProvider } from '@mantine/modals';
 const theme = createTheme({
   focusRing: "never",
   fontFamily: "Poppins, sans-serif",
@@ -51,10 +52,14 @@ function App() {
   return (
     <Provider store={Store}>
       <MantineProvider theme={theme}>
-        <div>
-          <Notifications position="top-center" />
-        </div>
-        <AppRoutes />
+        <ModalsProvider>
+          <PrimeReactProvider>
+            <div>
+              <Notifications position="top-center" />
+            </div>
+            <AppRoutes />
+          </PrimeReactProvider>
+        </ModalsProvider>
       </MantineProvider>
     </Provider>
   );

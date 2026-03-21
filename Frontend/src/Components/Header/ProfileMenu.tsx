@@ -1,4 +1,4 @@
-import { Menu, Button, Text, Avatar } from "@mantine/core";
+import { Menu, Text, Avatar } from "@mantine/core";
 import {
   IconSettings,
   IconSearch,
@@ -14,8 +14,8 @@ const ProfileMenu = () => {
   return (
     <Menu shadow="md" width={200}>
       <Menu.Target>
-        <div className="flex items-center gap-3 cursor-pointer">
-          <span className="font-medium text-lg">{user.name}</span>
+        <div className="flex items-center gap-2 sm:gap-3 cursor-pointer">
+          <span className="hidden sm:block font-medium text-lg">{user.name}</span>
           <Avatar src={"/avatar.png"} size={45} alt="it's me" />
         </div>
       </Menu.Target>

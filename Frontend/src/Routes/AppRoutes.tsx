@@ -11,10 +11,14 @@ import EditProfilePage from "../Pages/Patient/EditProfilePage";
 import DoctorDashboard from "../Layout/DoctorDashboard";
 import DoctorProfilePage from "../Pages/Doctor/DoctorProfilePage";
 import DoctorEditProfilePage from "../Pages/Doctor/DoctorEditProfilePage";
+import DoctorAppointmentPage from "../Pages/Doctor/DoctorAppointmentPage";
+import AppointmentDetailPage from "../Pages/Doctor/AppointmentDetailPage";
+import PatientAppointmentPage from "../Pages/Patient/PatientAppointmentPage";
+
 
 const AppRoutes = () => {
   return (
-    <div className="flex">
+    <div className="w-full h-full">
       <BrowserRouter>
         <Routes>
           <Route
@@ -58,9 +62,7 @@ const AppRoutes = () => {
             <Route path="dashboard" element={<Random />} />
             <Route path="profile" element={<PatientProfilePage />} />
             <Route path="profile/edit" element={<EditProfilePage />} />
-
-            <Route path="appointments" element={<Random />} />
-            <Route path="book" element={<Random />} />
+            <Route path="appointments" element={<PatientAppointmentPage />} />
           </Route>
           <Route
             path="/doctor"
@@ -73,10 +75,12 @@ const AppRoutes = () => {
             <Route path="dashboard" element={<Random />} />
             <Route path="profile" element={<DoctorProfilePage />} />
             <Route path="profile/edit" element={<DoctorEditProfilePage />} />
-
-            <Route path="appointments" element={<Random />} />
-            <Route path="book" element={<Random />} />
+            <Route path="patients" element={<Random />} />
+            <Route path="appointments" element={<DoctorAppointmentPage />} />
+            <Route path="appointments/:id" element={<AppointmentDetailPage />} />
+            <Route path="pharmacy" element={<Random />} />
           </Route>
+
         </Routes>
       </BrowserRouter>
     </div>

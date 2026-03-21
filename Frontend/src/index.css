@@ -1,7 +1,20 @@
+/* Mantine first */
+@import "@mantine/core/styles.css";
+@import "@mantine/notifications/styles.css";
+
+/* Tailwind */
 @import "tailwindcss";
+
+/* PrimeReact */
+@import "primereact/resources/themes/lara-light-blue/theme.css"
+  layer(primereact);
+@import "primereact/resources/primereact.min.css";
+
+/* Icons */
+@import "primeicons/primeicons.css";
 @theme {
   --color-dark: #212529;
-  --color-light: #F0F3FB;
+  --color-light: #f0f3fb;
   --color-primary-50: oklch(0.984 0.014 187);
   --color-primary-100: oklch(0.957 0.033 186);
   --color-primary-200: oklch(0.907 0.066 186);

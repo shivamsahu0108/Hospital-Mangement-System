@@ -6,12 +6,12 @@ import java.time.Instant;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
+import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
-import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.web.server.ServerWebExchange;
 
 import io.jsonwebtoken.Claims;
@@ -33,22 +33,43 @@ public class TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config
     public GatewayFilter apply(Config config) {
 
         return (exchange, chain) -> {
+
+            long startTime = System.currentTimeMillis();
+
             if (exchange.getRequest().getMethod() == HttpMethod.OPTIONS) {
                 return chain.filter(exchange);
             }
-            String path = exchange.getRequest().getPath().toString();
 
+            String path = exchange.getRequest().getPath().toString();
+            String method = exchange.getRequest().getMethod().name();
+
+            // LOGIN & REGISTER (NO AUTH CHECK)
             if (path.contains("/user/login") || path.contains("/user/register")) {
-                return chain.filter(exchange.mutate()
-                        .request(r -> r.header("X-Secret-Key", "SECRET")).build());
+
+                ServerWebExchange mutatedExchange = exchange.mutate()
+                        .request(r -> r.header("X-Secret-Key", "SECRET"))
+                        .build();
+
+                return chain.filter(mutatedExchange)
+                        .then(Mono.fromRunnable(() -> {
+
+                            long time = System.currentTimeMillis() - startTime;
+                            int status = mutatedExchange.getResponse().getStatusCode().value();
+
+                            String type = "AUTH";
+
+                            log(type, method, path, status, time);
+                        }));
             }
 
+            // AUTH HEADER CHECK
             String authHeader = exchange.getRequest()
                     .getHeaders()
                     .getFirst(HttpHeaders.AUTHORIZATION);
 
             if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-                return unauthorized(exchange, "Authorization header is missing or invalid");
+                return unauthorized(exchange, method, path, startTime,
+                        "Authorization header is missing or invalid");
             }
 
             String token = authHeader.substring(7);
@@ -61,20 +82,35 @@ public class TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config
                         .parseClaimsJws(token)
                         .getBody();
 
-                exchange = exchange.mutate()
-                        .request(r -> r
-                                .header("X-Secret-Key", "SECRET"))
+                ServerWebExchange mutatedExchange = exchange.mutate()
+                        .request(r -> r.header("X-Secret-Key", "SECRET"))
                         .build();
+
+                return chain.filter(mutatedExchange)
+                        .then(Mono.fromRunnable(() -> {
+
+                            long time = System.currentTimeMillis() - startTime;
+                            int status = mutatedExchange.getResponse().getStatusCode().value();
+
+                            log("API", method, path, status, time);
+                        }));
+
             } catch (Exception e) {
-
-                return unauthorized(exchange, "Invalid or expired token");
+                return unauthorized(exchange, method, path, startTime,
+                        "Invalid or expired token");
             }
-
-            return chain.filter(exchange);
         };
     }
 
-    private Mono<Void> unauthorized(ServerWebExchange exchange, String message) {
+    private Mono<Void> unauthorized(ServerWebExchange exchange,
+            String method,
+            String path,
+            long startTime,
+            String message) {
+
+        long time = System.currentTimeMillis() - startTime;
+
+        log("ERROR", method, path, 401, time);
 
         exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
         exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_JSON);
@@ -89,7 +125,7 @@ public class TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config
                 }
                 """,
                 message,
-                exchange.getRequest().getPath(),
+                path,
                 Instant.now());
 
         DataBuffer buffer = exchange.getResponse()
@@ -97,6 +133,30 @@ public class TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config
                 .wrap(body.getBytes(StandardCharsets.UTF_8));
 
         return exchange.getResponse().writeWith(Mono.just(buffer));
+    }
+
+    // COMMON LOG METHOD (SINGLE LOG PER REQUEST)
+    private void log(String type, String method, String path, int status, long time) {
+
+        String color;
+
+        if (status >= 200 && status < 300) {
+            color = "\u001B[32m"; // GREEN
+        } else if (status >= 400 && status < 500) {
+            color = "\u001B[33m"; // YELLOW
+        } else {
+            color = "\u001B[31m"; // RED
+        }
+
+        String reset = "\u001B[0m";
+
+        System.out.println(
+                color +
+                        "[" + type + "] " +
+                        method + " " + path +
+                        " | Status: " + status +
+                        " | Time: " + time + "ms" +
+                        reset);
     }
 
     public static class Config {

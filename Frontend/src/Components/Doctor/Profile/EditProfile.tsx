@@ -27,8 +27,7 @@ import {
 } from "../../../Data/DropDownData";
 import { getDoctor, updateDoctor } from "../../../Service/DoctorProfileService";
 import { useSelector } from "react-redux";
-import InputMask from "react-input-mask";
-import { errorNotification } from "../../../Utility/NotificationUtil";
+import { errorNotification, successNotification } from "../../../Utility/NotificationUtil";
 // Mock details (ideally populated from Redux)
 const patientData = {
   name: "John Doe",
@@ -236,23 +235,29 @@ const EditProfile = () => {
                 placeholder="1234567890"
                 {...form.getInputProps("phone")}
               />
-              <InputMask
-                mask="9999-9999-999"
-                value={form.values.licenseNo}
-                onChange={(e) =>
-                  form.setFieldValue("licenseNo", e.target.value)
-                }
-              >
-                {(inputProps: any) => (
-                  <TextInput
-                    {...inputProps}
-                    withAsterisk
-                    label="License Number (Editable only once)"
-                    placeholder="1234-5678-901"
-                    readOnly={!!profile.licenseNo}
-                  />
-                )}
-              </InputMask>
+              <TextInput
+                withAsterisk
+                label="License Number (Editable only once)"
+                placeholder="1234-5678-901"
+                readOnly={!!profile.licenseNo}
+                {...form.getInputProps("licenseNo")}
+                onChange={(e) => {
+                  const val = e.currentTarget.value.replace(/\D/g, "");
+                  let formatted = val;
+                  if (val.length > 4) {
+                    formatted = val.slice(0, 4) + "-" + val.slice(4);
+                  }
+                  if (val.length > 8) {
+                    formatted =
+                      val.slice(0, 4) +
+                      "-" +
+                      val.slice(4, 8) +
+                      "-" +
+                      val.slice(8, 11);
+                  }
+                  form.setFieldValue("licenseNo", formatted.slice(0, 13));
+                }}
+              />
               <TextInput
                 label="Address"
                 placeholder="123, Main Street..."
@@ -303,7 +308,5 @@ const EditProfile = () => {
 };
 
 export default EditProfile;
-function successNotification(arg0: string) {
-  throw new Error("Function not implemented.");
-}
+
 

@@ -1,0 +1,68 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "ProfileMsApplication",
+      "request": "launch",
+      "mainClass": "com.hms.Profile.ProfileMsApplication",
+      "projectName": "ProfileMs"
+    },
+    {
+      "type": "java",
+      "name": "GatewayMsApplication",
+      "request": "launch",
+      "mainClass": "com.hms.gateway.GatewayMsApplication",
+      "projectName": ""
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-UserMsApplication<UserMs>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.hms.user.UserMsApplication",
+      "projectName": "UserMs",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-GatewayMsApplication<gateway>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.hms.gateway.GatewayMsApplication",
+      "projectName": "gateway",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-AppointmentApplication<Appointment>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.hms.appointment.AppointmentApplication",
+      "projectName": "Appointment",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-AppointmentMsApplication<AppointmentMs>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.hms.appointment.AppointmentMsApplication",
+      "projectName": "AppointmentMs",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-EurekaServerApplication<Eureka-Server>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.hms.eureka_server.EurekaServerApplication",
+      "projectName": "Eureka-Server",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

@@ -8,3 +8,8 @@ spring:
         enabled: false
       default-filters:
         - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials RETAIN_UNIQUE
+
+
+  output:
+    ansi:
+      enabled: ALWAYS

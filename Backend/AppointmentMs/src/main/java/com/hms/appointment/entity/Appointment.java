@@ -31,4 +31,8 @@ public class Appointment {
   public AppointmentDTO toDTO() {
     return new AppointmentDTO(id, doctorId, patientId, appointmentTime, status, reason, notes);
   }
+
+  public Appointment(Long id) {
+    this.id = id;
+  }
 }

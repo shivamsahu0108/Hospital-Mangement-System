@@ -41,3 +41,143 @@ export const doctorSpecialization = [
   { value: "Endocrinology", label: "Endocrinology" },
   { value: "Rheumatology", label: "Rheumatology" },
 ];
+export const appointmentReason = [
+  "General Consultation",
+  "Follow-up Visit",
+  "Emergency",
+  "Routine Check-up",
+  "Specialist Consultation",
+  "Fever / Cold",
+  "Headache / Migraine",
+  "Stomach Pain",
+  "Skin Problem",
+  "Allergy",
+  "Back Pain",
+  "Joint Pain",
+  "Diabetes Check",
+  "Blood Pressure Check",
+  "Heart Check-up",
+  "Eye Check-up",
+  "Dental Problem",
+  "Mental Health Consultation",
+  "Pregnancy Consultation",
+  "Child Health Check",
+  "Vaccination",
+  "Lab Test Review",
+  "Prescription Refill",
+  "Other",
+];
+
+export const commonSymptoms = [
+  "Fever",
+  "Cough",
+  "Shortness of breath",
+  "Fatigue",
+  "Body aches",
+  "Headache",
+  "Loss of taste or smell",
+  "Sore throat",
+  "Congestion or runny nose",
+  "Nausea or vomiting",
+  "Diarrhea",
+  "Chest pain",
+  "Dizziness",
+  "Loss of appetite",
+  "Back pain",
+  "Joint pain",
+  "Rash",
+  "Itching",
+];
+
+export const medicalTests = [
+  "Complete Blood Count (CBC)",
+  "Blood Glucose Test",
+  "X-Ray",
+  "MRI Scan",
+  "CT Scan",
+  "Ultrasound",
+  "Electrocardiogram (ECG)",
+  "Urine Analysis",
+  "Liver Function Test (LFT)",
+  "Thyroid Profile",
+  "Lipid Profile",
+  "Kidney Function Test (KFT)",
+  "COVID-19 Swab Test",
+  "Biopsy",
+  "Endoscopy",
+  "Colonoscopy",
+];
+
+export const medicineDosage = [
+  "1-0-0",
+  "0-1-0",
+  "0-0-1",
+  "1-0-1",
+  "1-1-1",
+  "1-1-1-1",
+  "SOS",
+];
+
+export const medicineDuration = [
+  "1",
+  "3",
+  "5",
+  "7",
+  "10",
+  "14",
+  "30",
+  "60",
+  "90",
+];
+
+export const medicineInstructions = [
+  "Before Food",
+  "After Food",
+  "With Food",
+  "Empty Stomach",
+  "Before Sleep",
+  "Morning only",
+  "Dissolve in water",
+];
+
+export const commonMedicines = [
+  "Paracetamol 500mg",
+  "Ibuprofen 400mg",
+  "Amoxicillin 500mg",
+  "Azithromycin 500mg",
+  "Ciprofloxacin 500mg",
+  "Metformin 500mg",
+  "Amlodipine 5mg",
+  "Atorvastatin 10mg",
+  "Omeprazole 20mg",
+  "Cetirizine 10mg",
+  "Loratadine 10mg",
+  "Salbutamol Inhaler",
+  "Pantoprazole 40mg",
+  "Vitamin D3 60K",
+  "B-Complex",
+  "Iron Supplement",
+  "ORS Sachet",
+];
+
+export const medicineRoute = [
+  "Oral",
+  "Intravenous (IV)",
+  "Intramuscular (IM)",
+  "Subcutaneous",
+  "Topical",
+  "Inhalation",
+  "Nasal",
+  "Ophthalmic",
+];
+
+export const medicineType = [
+  "Tablet",
+  "Capsule",
+  "Syrup",
+  "Injection",
+  "Ointment",
+  "Inhaler",
+  "Drops",
+  "Sachet",
+];

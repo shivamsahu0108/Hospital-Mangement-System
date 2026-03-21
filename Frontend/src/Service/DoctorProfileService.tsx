@@ -2,13 +2,24 @@
 import axiosInstance from "../Interceptor/AxiosInterceptor";
 
 const getDoctor = async (id: number) => {
-  const response = await axiosInstance.get(`/profile/doctor/get/${id}`);
-  return response.data;
+  return axiosInstance
+    .get(`/profile/doctor/get/${id}`)
+    .then((response) => response.data)
+    .catch((error) => error.response.data);
 };
 
 const updateDoctor = async (doctor: any) => {
-  const response = await axiosInstance.put("/profile/doctor/update", doctor);
-  return response.data;
+  return axiosInstance
+    .put("/profile/doctor/update", doctor)
+    .then((response) => response.data)
+    .catch((error) => error.response.data);
 };
 
-export { getDoctor, updateDoctor };
+const getDoctorDropdown = async () => {
+  return axiosInstance
+    .get("/profile/doctor/dropdown")
+    .then((response) => response.data)
+    .catch((error) => error.response.data);
+};
+
+export { getDoctor, updateDoctor, getDoctorDropdown };

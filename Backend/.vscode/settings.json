@@ -1,0 +1,57 @@
+{
+  // 🔄 Build & Project Sync
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.maven.enabled": true,
+  "java.import.gradle.enabled": true,
+
+  // 🧠 IntelliSense & Auto Import
+  "java.completion.enabled": true,
+  "java.completion.importOrder": [
+    "java",
+    "javax",
+    "org",
+    "com"
+  ],
+  "java.completion.guessMethodArguments": true,
+  "java.completion.favoriteStaticMembers": [
+    "org.springframework.util.Assert.*",
+    "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*",
+    "org.springframework.test.web.servlet.result.MockMvcResultMatchers.*"
+  ],
+
+  // ⚡ Auto Fix Imports on Save
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.fixAll": "explicit"
+  },
+
+  // ✨ Suggestions & Auto Import Trigger
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+  "editor.suggestSelection": "first",
+  "editor.tabCompletion": "on",
+  "editor.wordBasedSuggestions": "off",
+
+  // 🔍 Hover & UI
+  "editor.hover.enabled": "on",
+
+  // 🧪 Java Analysis & Debug
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.debug.settings.onBuildFailureProceed": true,
+  "java.referencesCodeLens.enabled": true,
+  "java.signatureHelp.enabled": true,
+
+  // 🧹 Clean Code
+  "editor.formatOnSave": true,
+  "java.saveActions.organizeImports": true,
+
+  // 🚀 Performance
+  "java.maxConcurrentBuilds": 1,
+  "java.configuration.runtimes": [],
+
+  // 🌱 Spring Boot (optional but useful)
+  "spring-boot.dashboard.open": true
+}

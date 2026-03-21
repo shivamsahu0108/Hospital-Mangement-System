@@ -1,11 +1,13 @@
 package com.hms.Profile.service.Impl;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.hms.Profile.dto.DoctorDTO;
+import com.hms.Profile.dto.DoctorDropdown;
 import com.hms.Profile.entity.Doctor;
 import com.hms.Profile.exception.HmsException;
 import com.hms.Profile.repository.DoctorRepository;
@@ -56,7 +58,9 @@ public class DoctorServiceImpl implements DoctorService {
 
     Doctor updatedDoctor = doctorDTO.toEntity();
     updatedDoctor.setEmail(doctor.getEmail()); // prevent email change
-    updatedDoctor.setLicenseNo(doctorDTO.getLicenseNo() != null ? doctorDTO.getLicenseNo() : doctor.getLicenseNo()); // prevent license change
+    updatedDoctor.setLicenseNo(doctorDTO.getLicenseNo() != null ? doctorDTO.getLicenseNo() : doctor.getLicenseNo()); // prevent
+                                                                                                                     // license
+                                                                                                                     // change
 
     return doctorRepository.save(updatedDoctor).toDTO();
   }
@@ -64,6 +68,16 @@ public class DoctorServiceImpl implements DoctorService {
   @Override
   public Boolean doctorExists(Long id) throws HmsException {
     return doctorRepository.existsById(id);
+  }
+
+  @Override
+  public List<DoctorDropdown> getAllDoctorsForDropdown() throws HmsException {
+    return doctorRepository.findAllDoctorDropdowns();
+  }
+
+  @Override
+  public List<DoctorDropdown> getDoctorById(List<Long> ids) throws HmsException {
+    return doctorRepository.findAllDoctorsDropdownByIds(ids);
   }
 
 }
