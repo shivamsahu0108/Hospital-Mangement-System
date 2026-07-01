@@ -26,6 +26,7 @@ import DoctorDashboardPage from "../Pages/Doctor/DoctorDashboardPage";
 import PatientDashboardPage from "../Pages/Patient/DoctorDashboardPage";
 import DoctorPatientsChart from "../Components/Doctor/Dashboard/DoctorPatientsChart";
 import DoctorPatientPage from "../Pages/Patient/DoctorPatientPage";
+import DoctorPharmacyPage from "../Pages/Doctor/DoctorPharmacyPage";
 
 const AppRoutes = () => {
   return (
@@ -93,7 +94,7 @@ const AppRoutes = () => {
               path="appointments/:id"
               element={<AppointmentDetailPage />}
             />
-            <Route path="pharmacy" element={<Random />} />
+            <Route path="pharmacy" element={<DoctorPharmacyPage />} />
           </Route>
           <Route path="*" element={
             

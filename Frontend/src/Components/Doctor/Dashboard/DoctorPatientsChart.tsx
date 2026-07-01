@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import {
   AreaChart,
   Area,
@@ -5,23 +7,73 @@ import {
   Tooltip,
   XAxis,
 } from "recharts";
+import { getAppointmentByDoctor } from "../../../Service/AppointmentService";
 
-const patientData = [
-  { month: "Jan", patients: 3 },
-  { month: "Feb", patients: 5 },
-  { month: "Mar", patients: 4 },
-  { month: "Apr", patients: 7 },
-  { month: "May", patients: 5 },
-  { month: "Jun", patients: 9 },
-  { month: "Jul", patients: 6 },
-  { month: "Aug", patients: 6 },
-  { month: "Sep", patients: 11 },
-  { month: "Oct", patients: 8 },
-  { month: "Nov", patients: 14 },
-  { month: "Dec", patients: 13 },
+const defaultPatientData = [
+  { month: "Jan", patients: 0 },
+  { month: "Feb", patients: 0 },
+  { month: "Mar", patients: 0 },
+  { month: "Apr", patients: 0 },
+  { month: "May", patients: 0 },
+  { month: "Jun", patients: 0 },
+  { month: "Jul", patients: 0 },
+  { month: "Aug", patients: 0 },
+  { month: "Sep", patients: 0 },
+  { month: "Oct", patients: 0 },
+  { month: "Nov", patients: 0 },
+  { month: "Dec", patients: 0 },
 ];
 
 const DoctorPatientsChart = () => {
+  const user = useSelector((state: any) => state.user);
+  const [patientData, setPatientData] = useState<any[]>(defaultPatientData);
+  const [totalPatients, setTotalPatients] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    if (!user?.profileId) return;
+
+    setLoading(true);
+    getAppointmentByDoctor(user.profileId)
+      .then((appointments: any[]) => {
+        if (Array.isArray(appointments)) {
+          // 1. Calculate unique patients count
+          const uniquePatients = new Set(appointments.map((app) => app.patientId));
+          setTotalPatients(uniquePatients.size);
+
+          // 2. Group appointments by month
+          const monthlyCounts: { [key: string]: number } = {
+            Jan: 0, Feb: 0, Mar: 0, Apr: 0, May: 0, Jun: 0,
+            Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 0, Dec: 0
+          };
+
+          const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+          appointments.forEach((app) => {
+            if (!app.appointmentTime) return;
+            const date = new Date(app.appointmentTime);
+            const monthName = monthNames[date.getMonth()];
+            if (monthName in monthlyCounts) {
+              monthlyCounts[monthName]++;
+            }
+          });
+
+          const formattedData = monthNames.map((month) => ({
+            month,
+            patients: monthlyCounts[month]
+          }));
+
+          setPatientData(formattedData);
+        }
+      })
+      .catch(() => {
+        // handled silently
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [user?.profileId]);
+
   return (
     <div
       style={{
@@ -55,7 +107,7 @@ const DoctorPatientsChart = () => {
             Patients
           </h3>
           <p style={{ margin: 0, fontSize: 12, color: "#aaa", marginTop: 2 }}>
-            2025
+            {new Date().getFullYear()}
           </p>
         </div>
         <p
@@ -67,7 +119,7 @@ const DoctorPatientsChart = () => {
             lineHeight: 1,
           }}
         >
-          105
+          {loading ? "..." : totalPatients}
         </p>
       </div>
 

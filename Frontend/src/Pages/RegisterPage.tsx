@@ -5,7 +5,6 @@ import {
   TextInput,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { IconHeartbeat } from "@tabler/icons-react";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../Service/UserService";
@@ -13,6 +12,7 @@ import {
   errorNotification,
   successNotification,
 } from "../Utility/NotificationUtil";
+import { IconHeartbeat } from "@tabler/icons-react";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -41,7 +41,6 @@ const RegisterPage = () => {
     },
   });
   const handleSubmit = (values: any) => {
-    console.log(values);
     setLoading(true);
     registerUser(values)
       .then((res: any) => {
@@ -51,7 +50,7 @@ const RegisterPage = () => {
       })
       .catch((err: any) => {
         setLoading(false);
-        errorNotification(err.response?.data?.message);
+        errorNotification(err.response?.data?.message || "Failed to register. Server is unreachable.");
       });
   };
   return (
@@ -59,9 +58,9 @@ const RegisterPage = () => {
       style={{ background: "url('/bg.jpg')" }}
       className="h-screen w-screen bg-cover! bg-center! flex flex-col items-center justify-center "
     >
-      <div className="py-3 text-pink-400 flex gap-1 items-center ">
-        <IconHeartbeat size={45} stroke={2.5} />
-        <span className="font-heading font-semibold text-3xl">Pulse</span>
+      <div className="py-3 text-white flex gap-1 items-center ">
+        <IconHeartbeat size={55} stroke={2.5} />
+        <span className="font-heading font-bold text-5xl">Pulse</span>
       </div>
       <div className="w-[450px] backdrop-blur-md p-10 py-8 rounded-lg">
         <form
@@ -82,7 +81,6 @@ const RegisterPage = () => {
             data={[
               { label: "Patient", value: "PATIENT" },
               { label: "Doctor", value: "DOCTOR" },
-              { label: "Admin", value: "ADMIN" },
             ]}
           />
           <TextInput

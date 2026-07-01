@@ -8,4 +8,7 @@ const BloodGroupReverseMap: any = {
   O_POSITIVE: "O+",
   O_NEGATIVE: "O-",
 };
-export { BloodGroupReverseMap };
+const EachWardCapitalize = (word: string) => {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+};
+export { BloodGroupReverseMap,EachWardCapitalize };

@@ -12,6 +12,7 @@ import {
   Loader,
   Center,
   Tabs,
+  Button,
 } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -25,8 +26,15 @@ import {
   IconNotes,
   IconMapPin,
   IconVaccine,
+  IconVirusOff,
+  IconIdBadge2,
+  IconCalendarEvent,
+  IconHeartbeat,
+  IconInfoCircle,
 } from "@tabler/icons-react";
 import { getAppointmentDetails } from "../../../Service/AppointmentService";
+import { getPatient } from "../../../Service/PatientProfileService";
+import { BloodGroupReverseMap } from "../../../Utility/extraUtility";
 import { errorNotification } from "../../../Utility/NotificationUtil";
 import { dateAndTime } from "../../../Utility/DateUtility";
 import ApReport from "./ApReport";
@@ -36,22 +44,71 @@ const AppointmentDetails = () => {
   const { id } = useParams();
   const [appointment, setAppointment] = useState<any>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [patient, setPatient] = useState<any>(null);
+  const [patientLoading, setPatientLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const calculateAge = (dobString: string) => {
+    if (!dobString) return "N/A";
+    const birthDate = new Date(dobString);
+    if (isNaN(birthDate.getTime())) return "N/A";
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    return age >= 0 ? `${age} Years` : "0 Years";
+  };
 
   const fetchAppointmentData = () => {
     setRefreshKey((prev) => prev + 1);
+    setError(null);
     getAppointmentDetails(id)
       .then((res) => {
-        console.log(res);
         setAppointment(res);
       })
       .catch((err) => {
-        errorNotification("Failed to fetch appointment details"+err);
+        const msg = err.response?.data?.message || "Failed to fetch appointment details. Server is unreachable.";
+        errorNotification(msg);
+        setError(msg);
       });
   };
 
   useEffect(() => {
     fetchAppointmentData();
   }, [id]);
+
+  useEffect(() => {
+    if (appointment?.patientId) {
+      setPatientLoading(true);
+      getPatient(appointment.patientId)
+        .then((res) => {
+          setPatient(res);
+        })
+        .catch(() => {
+          // handled silently
+        })
+        .finally(() => {
+          setPatientLoading(false);
+        });
+    }
+  }, [appointment?.patientId]);
+
+  if (error) {
+    return (
+      <Center style={{ height: "400px" }}>
+        <Stack align="center" gap="sm">
+          <Text size="lg" fw={600} c="red.6">
+            {error}
+          </Text>
+          <Button variant="outline" color="blue" onClick={fetchAppointmentData}>
+            Retry Connection
+          </Button>
+        </Stack>
+      </Center>
+    );
+  }
 
   if (!appointment)
     return (
@@ -299,7 +356,146 @@ const AppointmentDetails = () => {
             </Tabs.List>
             <Divider my={"md"} />
             <Tabs.Panel value="medicalHistory">
-              <Text>Medical History</Text>
+              {patientLoading ? (
+                <Center style={{ height: "200px" }}>
+                  <Loader size="md" />
+                </Center>
+              ) : patient ? (
+                <Grid gutter="md" mt="xs">
+                  {/* Left Column: General Health Vitals */}
+                  <Grid.Col span={{ base: 12, md: 6 }}>
+                    <Card withBorder padding="lg" radius="md" h="100%">
+                      <Card.Section withBorder inheritPadding py="xs" className="bg-teal-50/20">
+                        <Group gap="xs">
+                          <IconHeartbeat size={20} className="text-teal-600" />
+                          <Text fw={700} c="teal.8" size="md">
+                            General Health Vitals
+                          </Text>
+                        </Group>
+                      </Card.Section>
+
+                      <Stack gap="md" mt="md">
+                        <Group justify="space-between">
+                          <Group gap="xs">
+                            <IconCalendarEvent size={18} className="text-slate-400" />
+                            <Text size="sm" c="dimmed">Date of Birth (Age)</Text>
+                          </Group>
+                          <Text fw={600} size="sm">
+                            {patient.dob ? `${new Date(patient.dob).toLocaleDateString()} (${calculateAge(patient.dob)})` : "N/A"}
+                          </Text>
+                        </Group>
+
+                        <Divider />
+
+                        <Group justify="space-between">
+                          <Group gap="xs">
+                            <IconVaccine size={18} className="text-slate-400" />
+                            <Text size="sm" c="dimmed">Blood Group</Text>
+                          </Group>
+                          <Badge variant="filled" color="red" size="md" radius="sm">
+                            {BloodGroupReverseMap[patient.bloodGroup] || patient.bloodGroup || "N/A"}
+                          </Badge>
+                        </Group>
+
+                        <Divider />
+
+                        <Group justify="space-between">
+                          <Group gap="xs">
+                            <IconIdBadge2 size={18} className="text-slate-400" />
+                            <Text size="sm" c="dimmed">Aadhar Number</Text>
+                          </Group>
+                          <Text fw={600} size="sm">
+                            {patient.aadharNo || "N/A"}
+                          </Text>
+                        </Group>
+
+                        <Divider />
+
+                        <Group justify="space-between">
+                          <Group gap="xs">
+                            <IconMapPin size={18} className="text-slate-400" />
+                            <Text size="sm" c="dimmed">Home Address</Text>
+                          </Group>
+                          <Text fw={600} size="sm" className="max-w-[250px] text-right">
+                            {patient.address || "N/A"}
+                          </Text>
+                        </Group>
+                      </Stack>
+                    </Card>
+                  </Grid.Col>
+
+                  {/* Right Column: Allergies & Chronic Conditions */}
+                  <Grid.Col span={{ base: 12, md: 6 }}>
+                    <Stack gap="md" h="100%">
+                      {/* Allergies Card */}
+                      <Card withBorder padding="lg" radius="md">
+                        <Card.Section withBorder inheritPadding py="xs" className="bg-orange-50/20">
+                          <Group gap="xs">
+                            <IconVirusOff size={20} className="text-orange-600" />
+                            <Text fw={700} c="orange.8" size="md">
+                              Known Allergies
+                            </Text>
+                          </Group>
+                        </Card.Section>
+
+                        <div className="mt-4">
+                          {patient.allergies && patient.allergies.length > 0 ? (
+                            <Group gap="xs">
+                              {patient.allergies.map((allergy: string, idx: number) => (
+                                <Badge key={idx} variant="light" color="orange" size="md" radius="sm">
+                                  {allergy}
+                                </Badge>
+                              ))}
+                            </Group>
+                          ) : (
+                            <Group gap="xs" wrap="nowrap">
+                              <IconInfoCircle size={16} className="text-emerald-500 shrink-0" />
+                              <Text size="sm" c="dimmed" fs="italic">
+                                No known allergies reported by the patient.
+                              </Text>
+                            </Group>
+                          )}
+                        </div>
+                      </Card>
+
+                      {/* Chronic Illnesses Card */}
+                      <Card withBorder padding="lg" radius="md" className="flex-1">
+                        <Card.Section withBorder inheritPadding py="xs" className="bg-red-50/20">
+                          <Group gap="xs">
+                            <IconReportMedical size={20} className="text-red-600" />
+                            <Text fw={700} c="red.8" size="md">
+                              Chronic Diseases & Conditions
+                            </Text>
+                          </Group>
+                        </Card.Section>
+
+                        <div className="mt-4">
+                          {patient.chronicDiseases ? (
+                            <div className="p-3 bg-red-50/30 border border-red-100 rounded-lg">
+                              <Text size="sm" fw={600} className="text-red-800">
+                                {patient.chronicDiseases}
+                              </Text>
+                            </div>
+                          ) : (
+                            <Group gap="xs" wrap="nowrap">
+                              <IconInfoCircle size={16} className="text-emerald-500 shrink-0" />
+                              <Text size="sm" c="dimmed" fs="italic">
+                                No chronic conditions or illnesses on file.
+                              </Text>
+                            </Group>
+                          )}
+                        </div>
+                      </Card>
+                    </Stack>
+                  </Grid.Col>
+                </Grid>
+              ) : (
+                <Center style={{ height: "200px" }}>
+                  <Text c="dimmed" fs="italic">
+                    Patient medical history records not found.
+                  </Text>
+                </Center>
+              )}
             </Tabs.Panel>
             <Tabs.Panel value="prescription">
               <Prescription

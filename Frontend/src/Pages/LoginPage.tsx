@@ -45,7 +45,7 @@ const LoginPage = () => {
       })
       .catch((err: any) => {
         setLoading(false);
-        errorNotification(err.response?.data?.message);
+        errorNotification(err.response?.data?.message || "Failed to log in. Server is unreachable.");
       });
   };
   return (
@@ -53,9 +53,9 @@ const LoginPage = () => {
       style={{ background: "url('/bg.jpg')" }}
       className="h-screen w-screen bg-cover! bg-center! flex flex-col items-center justify-center "
     >
-      <div className="py-3 text-pink-400 flex gap-1 items-center ">
-        <IconHeartbeat size={45} stroke={2.5} />
-        <span className="font-heading font-semibold text-3xl">Pulse</span>
+      <div className="py-3 text-white flex gap-1 items-center ">
+        <IconHeartbeat size={55} stroke={2.5} />
+        <span className="font-heading font-bold text-5xl">Pulse</span>
       </div>
       <div className="w-[450px] backdrop-blur-md p-10 py-8 rounded-lg">
         <form
