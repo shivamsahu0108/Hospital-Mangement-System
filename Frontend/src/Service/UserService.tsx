@@ -20,4 +20,26 @@ const loginUser = async (user: any) => {
       throw err;
     });
 };
-export { registerUser, loginUser };
+const getUserProfile = async (id: number) => {
+  return axiosInstance
+    .get(`/user/getProfile/${id}`)
+    .then((response: any) => {
+      console.log(response);
+      return response.data;
+    })
+    .catch((err: any) => {
+      throw err;
+    });
+};
+const getRegistrationCounts = async () => {
+  return axiosInstance
+    .get("/user/getRegistrationCounts")
+    .then((response: any) => {
+      console.log(response);
+      return response.data;
+    })
+    .catch((err: any) => {
+      throw err;
+    });
+};
+export { registerUser, loginUser, getUserProfile, getRegistrationCounts };

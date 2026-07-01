@@ -6,12 +6,7 @@
 
   // 🧠 IntelliSense & Auto Import
   "java.completion.enabled": true,
-  "java.completion.importOrder": [
-    "java",
-    "javax",
-    "org",
-    "com"
-  ],
+  "java.completion.importOrder": ["java", "javax", "org", "com"],
   "java.completion.guessMethodArguments": true,
   "java.completion.favoriteStaticMembers": [
     "org.springframework.util.Assert.*",

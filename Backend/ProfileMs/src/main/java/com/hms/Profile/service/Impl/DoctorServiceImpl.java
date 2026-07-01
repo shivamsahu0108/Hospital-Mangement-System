@@ -3,7 +3,6 @@ package com.hms.Profile.service.Impl;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.hms.Profile.dto.DoctorDTO;
@@ -13,10 +12,13 @@ import com.hms.Profile.exception.HmsException;
 import com.hms.Profile.repository.DoctorRepository;
 import com.hms.Profile.service.DoctorService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class DoctorServiceImpl implements DoctorService {
-  @Autowired
-  private DoctorRepository doctorRepository;
+
+  private final DoctorRepository doctorRepository;
 
   @Override
   public Long addDoctor(DoctorDTO doctorDTO) throws HmsException {
@@ -78,6 +80,11 @@ public class DoctorServiceImpl implements DoctorService {
   @Override
   public List<DoctorDropdown> getDoctorById(List<Long> ids) throws HmsException {
     return doctorRepository.findAllDoctorsDropdownByIds(ids);
+  }
+
+  @Override
+  public List<DoctorDTO> getAllDoctors() throws HmsException {
+    return ((List<Doctor>) doctorRepository.findAll()).stream().map(doctor -> doctor.toDTO()).toList();
   }
 
 }

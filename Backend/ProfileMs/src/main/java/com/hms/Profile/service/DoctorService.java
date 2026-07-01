@@ -15,6 +15,8 @@ public interface DoctorService {
 
   public Boolean doctorExists(Long id) throws HmsException;
 
+  public List<DoctorDTO> getAllDoctors() throws HmsException;
+
   public List<DoctorDropdown> getAllDoctorsForDropdown() throws HmsException;
 
   public List<DoctorDropdown> getDoctorById(List<Long> ids) throws HmsException;

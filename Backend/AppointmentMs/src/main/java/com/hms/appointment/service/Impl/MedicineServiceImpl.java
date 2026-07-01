@@ -35,4 +35,10 @@ public class MedicineServiceImpl implements MedicineService {
     return medicineRepository.findByPrescription_Id(prescriptionId).stream()
         .map(Medicine::toDto).toList();
   }
+
+  @Override
+  public List<MedicineDTO> getAllMedicineByPrescriptionIds(List<Long> prescriptionIds) {
+    return medicineRepository.findByPrescription_IdIn(prescriptionIds).stream()
+        .map(Medicine::toDto).toList();
+  }
 }

@@ -435,7 +435,7 @@ instanceKlass tools/jackson/core/util/TextBuffer
 instanceKlass tools/jackson/core/io/IOContext
 instanceKlass tools/jackson/core/util/BufferRecycler
 instanceKlass tools/jackson/core/io/ContentReference
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap$EntryIterator
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap$EntryIterator
 instanceKlass  @bci tools/jackson/databind/ser/impl/ReadOnlyClassToSerializerMap <init> (Ltools/jackson/databind/ser/SerializerCache;Ltools/jackson/databind/util/LookupCache;)V 43 <appendix> member <vmtarget> ; # tools/jackson/databind/ser/impl/ReadOnlyClassToSerializerMap$$Lambda+0x000001c1cab36610
 instanceKlass tools/jackson/databind/util/TypeKey
 instanceKlass tools/jackson/databind/ser/impl/ReadOnlyClassToSerializerMap$Bucket
@@ -443,8 +443,8 @@ instanceKlass tools/jackson/databind/ser/impl/ReadOnlyClassToSerializerMap
 instanceKlass tools/jackson/databind/BeanDescription$Supplier
 instanceKlass tools/jackson/databind/ObjectWriter$Prefetch
 instanceKlass tools/jackson/databind/cfg/GeneratorSettings
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap$AddTask
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap$WeightedValue
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap$AddTask
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap$WeightedValue
 instanceKlass tools/jackson/databind/type/ClassStack
 instanceKlass org/springframework/util/TypeUtils
 instanceKlass org/springframework/util/StreamUtils
@@ -4102,9 +4102,9 @@ instanceKlass sun/security/ec/ECOperations$PointMultiplier$Default
 instanceKlass sun/security/ec/ECOperations$PointMultiplier$Secp256R1GeneratorMultiplier$P256
 instanceKlass sun/security/ec/ECOperations$PointMultiplier$Secp256R1GeneratorMultiplier
 instanceKlass sun/security/ec/ECOperations$PointMultiplier
-instanceKlass  @bci sun/security/ec/ECPrivateKeyImpl calculatePublicKey ()Ljava/security/PublicKey; 9 <appendix> argL0 ; # sun/security/ec/ECPrivateKeyImpl$$Lambda+0x000001c1ca6ca330
+instanceKlass  @bci sun/security/ec/ECprivateKeyImpl calculatePublicKey ()Ljava/security/PublicKey; 9 <appendix> argL0 ; # sun/security/ec/ECprivateKeyImpl$$Lambda+0x000001c1ca6ca330
 instanceKlass sun/security/util/ArrayUtil
-instanceKlass java/security/interfaces/ECPrivateKey
+instanceKlass java/security/interfaces/ECprivateKey
 instanceKlass sun/security/ec/ECOperations
 instanceKlass sun/security/ssl/ECDHKeyExchange$ECDHEPossession
 instanceKlass sun/security/ssl/KeyShareExtension$KeyShareEntry
@@ -4112,8 +4112,8 @@ instanceKlass sun/security/ssl/XDHKeyExchange$1
 instanceKlass sun/security/util/DerInputStream
 instanceKlass sun/security/util/DerValue
 instanceKlass sun/security/pkcs/PKCS8Key
-instanceKlass sun/security/util/InternalPrivateKey
-instanceKlass java/security/interfaces/XECPrivateKey
+instanceKlass sun/security/util/InternalprivateKey
+instanceKlass java/security/interfaces/XECprivateKey
 instanceKlass sun/security/util/BitArray
 instanceKlass sun/security/x509/X509Key
 instanceKlass java/security/interfaces/XECPublicKey
@@ -7226,8 +7226,8 @@ instanceKlass  @bci org/springframework/beans/factory/support/AbstractBeanFactor
 instanceKlass  @bci org/springframework/boot/autoconfigure/task/TaskExecutorConfigurations$BootstrapExecutorConfiguration bootstrapExecutorAliasPostProcessor ()Lorg/springframework/beans/factory/config/BeanFactoryPostProcessor; 0 <appendix> argL0 ; # org/springframework/boot/autoconfigure/task/TaskExecutorConfigurations$BootstrapExecutorConfiguration$$Lambda+0x000001c1ca412778
 instanceKlass org/springframework/boot/autoconfigure/task/TaskExecutorConfigurations
 instanceKlass  @bci org/springframework/security/converter/RsaKeyConverters pkcs8 ()Lorg/springframework/core/convert/converter/Converter; 5 <appendix> member <vmtarget> ; # org/springframework/security/converter/RsaKeyConverters$$Lambda+0x000001c1ca412338
-instanceKlass java/security/interfaces/RSAPrivateKey
-instanceKlass java/security/PrivateKey
+instanceKlass java/security/interfaces/RSAprivateKey
+instanceKlass java/security/privateKey
 instanceKlass javax/security/auth/Destroyable
 instanceKlass  @bci org/springframework/core/convert/converter/Converter andThen (Lorg/springframework/core/convert/converter/Converter;)Lorg/springframework/core/convert/converter/Converter; 8 <appendix> member <vmtarget> ; # org/springframework/core/convert/converter/Converter$$Lambda+0x000001c1ca412100
 instanceKlass  @bci org/springframework/security/config/crypto/RsaKeyConversionServicePostProcessor$ResourceKeyConverterAdapter autoclose (Lorg/springframework/core/convert/converter/Converter;)Lorg/springframework/core/convert/converter/Converter; 1 <appendix> member <vmtarget> ; # org/springframework/security/config/crypto/RsaKeyConversionServicePostProcessor$ResourceKeyConverterAdapter$$Lambda+0x000001c1ca411ec8
@@ -7244,7 +7244,7 @@ instanceKlass org/springframework/security/converter/RsaKeyConverters$X509Certif
 instanceKlass java/security/spec/PSSParameterSpec
 instanceKlass sun/security/x509/AlgorithmId
 instanceKlass java/security/spec/EncodedKeySpec
-instanceKlass java/security/spec/RSAPrivateKeySpec
+instanceKlass java/security/spec/RSAprivateKeySpec
 instanceKlass java/security/spec/RSAPublicKeySpec
 instanceKlass java/security/KeyFactorySpi
 instanceKlass sun/security/jca/ProviderList$ServiceList$1
@@ -9239,7 +9239,7 @@ instanceKlass org/springframework/core/io/support/ResourcePatternUtils
 instanceKlass jakarta/inject/Named
 instanceKlass tools/jackson/databind/util/internal/Linked
 instanceKlass org/springframework/stereotype/Indexed
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap$Builder
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap$Builder
 instanceKlass tools/jackson/databind/util/SimpleLookupCache
 instanceKlass java/beans/ConstructorProperties
 instanceKlass org/springframework/stereotype/Component
@@ -11526,7 +11526,7 @@ instanceKlass sun/util/logging/internal/LoggingProviderImpl$LogManagerAccess
 instanceKlass java/util/concurrent/CopyOnWriteArrayList$COWIterator
 instanceKlass java/util/jar/Attributes$Name
 instanceKlass java/util/jar/Attributes
-instanceKlass java/util/TreeMap$PrivateEntryIterator
+instanceKlass java/util/TreeMap$privateEntryIterator
 instanceKlass java/util/TreeMap$Entry
 instanceKlass java/util/NavigableMap
 instanceKlass java/util/SortedMap
@@ -12990,7 +12990,7 @@ instanceKlass org/springframework/context/annotation/FilterType
 instanceKlass com/fasterxml/jackson/annotation/JsonTypeInfo$Id
 instanceKlass tools/jackson/core/Base64Variant$PaddingReadBehaviour
 instanceKlass java/math/RoundingMode
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap$DrainStatus
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap$DrainStatus
 instanceKlass org/springframework/context/annotation/ScopedProxyMode
 instanceKlass org/springframework/core/annotation/MergedAnnotation$Adapt
 instanceKlass tools/jackson/core/util/Separators$Spacing
@@ -13353,7 +13353,7 @@ staticfield java/util/concurrent/ConcurrentHashMap ASHIFT I 2
 instanceKlass org/hibernate/internal/util/collections/BoundedConcurrentHashMap
 instanceKlass org/apache/tomcat/util/collections/ManagedConcurrentWeakHashMap
 instanceKlass org/hibernate/validator/internal/util/ConcurrentReferenceHashMap
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap
 instanceKlass org/springframework/util/ConcurrentReferenceHashMap
 instanceKlass java/util/concurrent/ConcurrentSkipListMap
 instanceKlass java/util/Collections$SingletonMap
@@ -13556,7 +13556,7 @@ staticfield java/util/HashSet PRESENT Ljava/lang/Object; java/lang/Object
 instanceKlass org/springframework/util/LinkedCaseInsensitiveMap$KeySet
 instanceKlass org/springframework/http/server/ServletRequestHeadersAdapter$HeaderNames
 instanceKlass org/springframework/http/HttpHeaders$CaseInsensitiveHeaderNameSet
-instanceKlass tools/jackson/databind/util/internal/PrivateMaxEntriesMap$EntrySet
+instanceKlass tools/jackson/databind/util/internal/privateMaxEntriesMap$EntrySet
 instanceKlass org/springframework/util/ConcurrentReferenceHashMap$EntrySet
 instanceKlass java/util/Hashtable$EntrySet
 instanceKlass java/util/EnumMap$EntrySet

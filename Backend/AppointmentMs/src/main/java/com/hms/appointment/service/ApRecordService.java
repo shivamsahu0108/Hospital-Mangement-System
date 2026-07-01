@@ -20,4 +20,6 @@ public interface ApRecordService {
   public ApRecordDTO getApRecordById(Long id) throws HmsException;
 
   List<RecordDetails> getRecordsByPatientId(Long patientId) throws HmsException;
+
+  Boolean isRecordExists(Long appointmentId) throws HmsException;
 }

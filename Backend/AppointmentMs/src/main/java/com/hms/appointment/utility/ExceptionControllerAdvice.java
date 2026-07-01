@@ -1,6 +1,5 @@
 package com.hms.appointment.utility;
 
-import com.hms.appointment.exception.HmsException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.core.env.Environment;
@@ -10,6 +9,8 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.hms.appointment.exception.HmsException;
 
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;

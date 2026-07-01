@@ -4,7 +4,9 @@ import {
   IconHeartbeat,
   IconLayoutGrid,
   IconMoodHeart,
-  IconStethoscope,
+  IconPackage,
+  IconReceiptRupee,
+  IconUser,
   IconVaccine,
 } from "@tabler/icons-react";
 import { useSelector } from "react-redux";
@@ -13,17 +15,30 @@ import { NavLink } from "react-router-dom";
 const links = [
   {
     name: "Dashboard",
-    url: "/dashboard",
+    url: "/admin/dashboard",
     icon: <IconLayoutGrid stroke={1.5} />,
   },
-  { name: "Doctors", url: "/doctors", icon: <IconStethoscope stroke={1.5} /> },
-  { name: "Patients", url: "/patients", icon: <IconMoodHeart stroke={1.5} /> },
+  { name: "Patients", url: "/admin/patients", icon: <IconUser stroke={1.5} /> },
   {
-    name: "Appointments",
-    url: "/appointments",
-    icon: <IconCalendarCheck stroke={1.5} />,
+    name: "Doctors",
+    url: "/admin/doctors",
+    icon: <IconMoodHeart stroke={1.5} />,
   },
-  { name: "Pharmacy", url: "/pharmacy", icon: <IconVaccine stroke={1.5} /> },
+  {
+    name: "Medicine",
+    url: "/admin/medicine",
+    icon: <IconVaccine stroke={1.5} />,
+  },
+  {
+    name: "Inventory",
+    url: "/admin/inventory",
+    icon: <IconPackage stroke={1.5} />,
+  },
+  {
+    name: "Sales",
+    url: "/admin/sales",
+    icon: <IconReceiptRupee stroke={1.5} />,
+  },
 ];
 const Sidebar = () => {
   const user = useSelector((state: any) => state.user);
@@ -39,7 +54,7 @@ const Sidebar = () => {
           <div className="flex flex-col gap-1 items-center">
             <div className="p-1 bg-white rounded-full shadow-lg ">
               <Avatar
-                src="avatar.png"
+                src="/avatar.png"
                 size={"xl"}
                 variant="filled"
                 alt="it's me"
@@ -71,5 +86,4 @@ const Sidebar = () => {
     </div>
   );
 };
-
 export default Sidebar;

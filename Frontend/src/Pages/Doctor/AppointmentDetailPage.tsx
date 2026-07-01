@@ -1,4 +1,4 @@
-import AppointmentDetail from "../../Components/Doctor/Appointment/AppointmentDetail";
+import AppointmentDetail from "../../Components/Doctor/Appointment/AppointmentDetails";
 
 const AppointmentDetailPage = () => {
     return (

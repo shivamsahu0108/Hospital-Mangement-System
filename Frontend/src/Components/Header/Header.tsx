@@ -17,6 +17,7 @@ const Header = () => {
     dispatch(removeJwt());
     dispatch(removeUser());
   };
+
   
   return (
     <div className="w-full bg-light shadow-sm h-16 flex justify-between px-5 items-center">

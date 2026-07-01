@@ -16,7 +16,7 @@ import io.jsonwebtoken.security.Keys;
 @Component
 public class JwtUtil {
 
-    private static final long JWT_TOKEN_VALIDITY = 5 * 60 * 60L; // 5 hours
+    private static final long JWT_TOKEN_VALIDITY = 24 * 60 * 60L; // 24 hours
 
     private static final String SECRET_KEY = "1a40d96ab7902b946e3542da889568fed89f2183f7fc97ec2d47b98ec1ce9ae807cc90a928bb5082102f9e26e39af63be50f045f6df827652d4626e595dcafc2";
 
@@ -38,7 +38,7 @@ public class JwtUtil {
                 .setSubject(userDetails.getUsername())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(
-                        new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000))
+                        new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000)) //
                 .signWith(key, SignatureAlgorithm.HS512)
                 .compact();
     }

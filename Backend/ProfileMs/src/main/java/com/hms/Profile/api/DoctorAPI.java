@@ -2,7 +2,6 @@ package com.hms.Profile.api;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -20,12 +19,16 @@ import com.hms.Profile.dto.DoctorDropdown;
 import com.hms.Profile.exception.HmsException;
 import com.hms.Profile.service.DoctorService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/profile/doctor")
 @Validated
+
+@RequiredArgsConstructor
 public class DoctorAPI {
-  @Autowired
-  private DoctorService doctorService;
+
+  private final DoctorService doctorService;
 
   @PostMapping("/add")
   public ResponseEntity<Long> addDoctor(@RequestBody DoctorDTO doctorDTO) throws HmsException {
@@ -37,6 +40,10 @@ public class DoctorAPI {
     System.out.println("Received request to get doctor with id: " + id);
     return new ResponseEntity<>(doctorService.getDoctorById(id), HttpStatus.OK);
 
+  }
+    @GetMapping("/getProfileId/{id}")
+  public ResponseEntity<Long> getProfileIdByUserId(@PathVariable Long id) throws HmsException {
+    return new ResponseEntity<>(doctorService.getDoctorById(id).getProfilePictureId(), HttpStatus.OK);
   }
 
   @PutMapping("/update")
@@ -52,6 +59,11 @@ public class DoctorAPI {
   @GetMapping("/dropdown")
   public ResponseEntity<List<DoctorDropdown>> getDoctorsDropdowns() throws HmsException {
     return new ResponseEntity<>(doctorService.getAllDoctorsForDropdown(), HttpStatus.OK);
+  }
+
+  @GetMapping("/getAll")
+  public ResponseEntity<List<DoctorDTO>> getAllPatients() throws HmsException {
+    return new ResponseEntity<>(doctorService.getAllDoctors(), HttpStatus.OK);
   }
 
   @GetMapping("/getDoctorById")

@@ -1,9 +1,7 @@
 package com.hms.appointment.api;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -17,15 +15,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.hms.appointment.dto.AppointmentDTO;
 import com.hms.appointment.dto.AppointmentDetails;
+import com.hms.appointment.dto.MedicineDTO;
+import com.hms.appointment.dto.MonthlyVisitDTO;
+import com.hms.appointment.dto.PatientDTO;
+import com.hms.appointment.dto.ReasonCountDTO;
 import com.hms.appointment.exception.HmsException;
 import com.hms.appointment.service.AppointmentService;
+import com.hms.appointment.service.PrescriptionService;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/appointment")
 @Validated
-public class ApponitmentAPI {
-  @Autowired
-  private AppointmentService appointmentService;
+@RequiredArgsConstructor
+public class AppointmentAPI {
+
+  private final AppointmentService appointmentService;
+  private final PrescriptionService prescriptionService;
 
   @PostMapping("/schedule")
   public ResponseEntity<Long> scheduleAppointment(@RequestBody AppointmentDTO appointmentDTO) {
@@ -39,7 +46,8 @@ public class ApponitmentAPI {
   }
 
   @PutMapping("/update/{appointmentId}")
-  public ResponseEntity<String> rescheduleAppointment(@PathVariable Long appointmentId, @RequestBody AppointmentDTO appointmentDTO) {
+  public ResponseEntity<String> rescheduleAppointment(@PathVariable Long appointmentId,
+      @RequestBody AppointmentDTO appointmentDTO) {
     appointmentService.rescheduleAppointment(appointmentId, appointmentDTO);
     return new ResponseEntity<>("Appointment rescheduled successfully", HttpStatus.OK);
   }
@@ -71,5 +79,53 @@ public class ApponitmentAPI {
   public ResponseEntity<List<AppointmentDetails>> getAllAppointmentsForDoctor(@PathVariable Long doctorId)
       throws HmsException {
     return new ResponseEntity<>(appointmentService.getAllAppointmentsForDoctor(doctorId), HttpStatus.OK);
+  }
+
+  @GetMapping("/getVisitCountByPatientId/{patientId}")
+  public ResponseEntity<List<MonthlyVisitDTO>> getAppointmentCountByPatientId(@PathVariable Long patientId)
+      throws HmsException {
+    return new ResponseEntity<>(appointmentService.getAppointmentCountByPatient(patientId), HttpStatus.OK);
+  }
+
+  @GetMapping("/getVisitCountByDoctorId/{doctorId}")
+  public ResponseEntity<List<MonthlyVisitDTO>> getAppointmentCountByDoctorId(@PathVariable Long doctorId)
+      throws HmsException {
+    return new ResponseEntity<>(appointmentService.getAppointmentCountByDoctor(doctorId), HttpStatus.OK);
+  }
+
+  @GetMapping("/getVisitCount")
+  public ResponseEntity<List<MonthlyVisitDTO>> getAppointmentCount() throws HmsException {
+    return new ResponseEntity<>(appointmentService.getAppointmentCount(), HttpStatus.OK);
+  }
+
+  @GetMapping("/getReasonCountByPatientId/{patientId}")
+  public ResponseEntity<List<ReasonCountDTO>> getReasonCountByPatientId(@PathVariable Long patientId)
+      throws HmsException {
+    return new ResponseEntity<>(appointmentService.getReasonCountByPatientId(patientId), HttpStatus.OK);
+  }
+
+  @GetMapping("/getReasonCountByDoctorId/{doctorId}")
+  public ResponseEntity<List<ReasonCountDTO>> getReasonCountByDoctorId(@PathVariable Long doctorId)
+      throws HmsException {
+    return new ResponseEntity<>(appointmentService.getReasonCountByDoctorId(doctorId), HttpStatus.OK);
+  }
+
+  @GetMapping("/getCountReasons")
+  public ResponseEntity<List<ReasonCountDTO>> getReasons() throws HmsException {
+    return new ResponseEntity<>(appointmentService.getReasonCount(), HttpStatus.OK);
+  }
+
+  @GetMapping("/getMedicinesByPatientId/{patientId}")
+  public ResponseEntity<List<MedicineDTO>> getMedicineByPatient(@PathVariable Long patientId) throws HmsException {
+    return new ResponseEntity<>(prescriptionService.getMedicineByPatientId(patientId), HttpStatus.OK);
+  }
+
+  @GetMapping("/today")
+  public ResponseEntity<List<AppointmentDetails>> getTodayAppointments() throws HmsException {
+    return new ResponseEntity<>(appointmentService.getTodayAppointments(), HttpStatus.OK);
+  }
+  @GetMapping("/getPatientsByDoctorId/{doctorId}")
+  public ResponseEntity<List<PatientDTO>> getPatientsByDoctorId(@PathVariable Long doctorId) throws HmsException {
+    return new ResponseEntity<>(appointmentService.getPatientsByDoctorId(doctorId), HttpStatus.OK);
   }
 }

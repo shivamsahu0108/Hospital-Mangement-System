@@ -61,8 +61,9 @@ public class ApRecordServiceImpl implements ApRecordService {
 
   @Override
   public void deleteApRecord(Long id) throws HmsException {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'deleteApRecord'");
+    ApRecord existing = apRecordRepository.findById(id)
+        .orElseThrow(() -> new HmsException("APPOINTMENT_RECORD_NOT_FOUND"));
+    apRecordRepository.delete(existing);
   }
 
   @Override
@@ -106,6 +107,11 @@ public class ApRecordServiceImpl implements ApRecordService {
       }
     });
     return recordDetails;
+  }
+
+  @Override
+  public Boolean isRecordExists(Long appointmentId) throws HmsException {
+    return apRecordRepository.existsByAppointment_Id(appointmentId);
   }
 
 }

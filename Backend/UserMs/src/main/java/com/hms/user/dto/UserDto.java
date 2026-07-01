@@ -1,6 +1,9 @@
 package com.hms.user.dto;
 
+import java.time.LocalDateTime;
+
 import com.hms.user.entity.User;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -12,7 +15,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-
 
 public class UserDto {
     private Long id;
@@ -27,8 +29,10 @@ public class UserDto {
     private String password;
     private Roles role;
     private Long profileId;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     public User toEntity() {
-        return new User(id, name, email, password, role, profileId);
+        return new User(id, name, email, password, role, profileId, createdAt, updatedAt);
     }
 }

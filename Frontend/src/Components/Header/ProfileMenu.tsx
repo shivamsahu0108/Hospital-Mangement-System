@@ -1,4 +1,4 @@
-import { Menu, Text, Avatar } from "@mantine/core";
+import { Menu, Text, Avatar, Loader } from "@mantine/core";
 import {
   IconSettings,
   IconSearch,
@@ -7,16 +7,39 @@ import {
   IconTrash,
   IconArrowsLeftRight,
 } from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { getUserProfile } from "../../Service/UserService";
+import { useProfilePicture } from "../../Hooks/useProfilePicture";
 
 const ProfileMenu = () => {
   const user = useSelector((state: any) => state.user);
+  const {
+    profileImage: profilePicture,
+    isImageLoading,
+    fetchProfilePicture: getProfilePicture,
+  } = useProfilePicture();
+  useEffect(() => {
+    if (!user) return;
+    getUserProfile(user.id)
+      .then((data) => {
+        getProfilePicture(data);
+      })
+      .catch((err) => console.log(err));
+  }, []);
+
   return (
     <Menu shadow="md" width={200}>
       <Menu.Target>
         <div className="flex items-center gap-2 sm:gap-3 cursor-pointer">
-          <span className="hidden sm:block font-medium text-lg">{user.name}</span>
-          <Avatar src={"/avatar.png"} size={45} alt="it's me" />
+          <span className="hidden sm:block font-medium text-lg">
+            {user.name}
+          </span>
+          {isImageLoading ? (
+            <Loader size="sm" color="white" />
+          ) : (
+            <Avatar src={profilePicture} size={45} alt="it's me" />
+          )}
         </div>
       </Menu.Target>
 

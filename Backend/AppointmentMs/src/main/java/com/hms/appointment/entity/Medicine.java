@@ -24,7 +24,7 @@ public class Medicine {
   private String name;
   private Long medicineId;
   private String dosage;
-  private String frequency;
+  private String frequency; // 1-0-1
   private Integer duration; // in days
   private String route; // e.g., Oral, Intravenous
   private String type; // e.g., Tablet, Syrup, Injection

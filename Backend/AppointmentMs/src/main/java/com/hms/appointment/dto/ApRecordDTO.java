@@ -1,6 +1,5 @@
 package com.hms.appointment.dto;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 

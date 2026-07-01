@@ -7,11 +7,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.hms.appointment.config.FeignClientInterceptor;
 import com.hms.appointment.dto.DoctorDTO;
 import com.hms.appointment.dto.DoctorName;
 import com.hms.appointment.dto.PatientDTO;
+import com.hms.appointment.dto.PatientName;
 
-@FeignClient(name = "ProfileMs")
+@FeignClient(name = "ProfileMs", url = "${profileMs.url}", configuration = FeignClientInterceptor.class)
 public interface ProfileClient {
   @GetMapping("/profile/doctor/exists/{id}")
   Boolean doctorExists(@PathVariable("id") Long id);
@@ -27,5 +29,8 @@ public interface ProfileClient {
 
   @GetMapping("/profile/doctor/getDoctorById")
   List<DoctorName> getDoctorById(@RequestParam List<Long> ids);
+
+  @GetMapping("/profile/patient/getPatientById")
+  List<PatientName> getPatientById(@RequestParam List<Long> ids);
 
 }

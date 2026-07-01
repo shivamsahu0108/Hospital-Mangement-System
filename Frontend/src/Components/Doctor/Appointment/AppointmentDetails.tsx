@@ -9,7 +9,6 @@ import {
   ThemeIcon,
   Badge,
   Divider,
-  Paper,
   Loader,
   Center,
   Tabs,
@@ -31,29 +30,27 @@ import { getAppointmentDetails } from "../../../Service/AppointmentService";
 import { errorNotification } from "../../../Utility/NotificationUtil";
 import { dateAndTime } from "../../../Utility/DateUtility";
 import ApReport from "./ApReport";
+import Prescription from "./Prescription";
 
-const AppointmentDetail = () => {
+const AppointmentDetails = () => {
   const { id } = useParams();
   const [appointment, setAppointment] = useState<any>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {
-    // const fetchData = async () => {
-    //   try {
-    //     const res = await getAppointmentDetails(id);
-    //     setAppointment(res);
-    //   } catch (err) {
-    //     errorNotification("Failed to fetch appointment details");
-    //   }
-    // };
-    // fetchData();
+  const fetchAppointmentData = () => {
+    setRefreshKey((prev) => prev + 1);
     getAppointmentDetails(id)
       .then((res) => {
         console.log(res);
         setAppointment(res);
       })
       .catch((err) => {
-        errorNotification("Failed to fetch appointment details");
+        errorNotification("Failed to fetch appointment details"+err);
       });
+  };
+
+  useEffect(() => {
+    fetchAppointmentData();
   }, [id]);
 
   if (!appointment)
@@ -281,21 +278,40 @@ const AppointmentDetail = () => {
         <div>
           <Tabs variant="pills" defaultValue={"medicalHistory"} my={"md"}>
             <Tabs.List>
-              <Tabs.Tab value="medicalHistory" leftSection={<IconStethoscope size={20} />}>Medical History</Tabs.Tab>
-              <Tabs.Tab value="prescription" leftSection={<IconVaccine size={20} />}>Prescription</Tabs.Tab>
-              <Tabs.Tab value="report" leftSection={<IconReportMedical size={20} />}>Report</Tabs.Tab>
+              <Tabs.Tab
+                value="medicalHistory"
+                leftSection={<IconStethoscope size={20} />}
+              >
+                Medical History
+              </Tabs.Tab>
+              <Tabs.Tab
+                value="prescription"
+                leftSection={<IconVaccine size={20} />}
+              >
+                Prescription
+              </Tabs.Tab>
+              <Tabs.Tab
+                value="report"
+                leftSection={<IconReportMedical size={20} />}
+              >
+                Report
+              </Tabs.Tab>
             </Tabs.List>
             <Divider my={"md"} />
             <Tabs.Panel value="medicalHistory">
               <Text>Medical History</Text>
             </Tabs.Panel>
             <Tabs.Panel value="prescription">
-              <Text>Prescription</Text>
+              <Prescription
+                patientId={appointment.patientId}
+                refreshKey={refreshKey}
+              />
             </Tabs.Panel>
             <Tabs.Panel value="report">
-              <ApReport 
-                patientId={appointment.patientId} 
-                doctorId={appointment.doctorId} 
+              <ApReport
+                patientId={appointment.patientId}
+                doctorId={appointment.doctorId}
+                onReportSaved={fetchAppointmentData}
               />
             </Tabs.Panel>
           </Tabs>
@@ -305,4 +321,4 @@ const AppointmentDetail = () => {
   );
 };
 
-export default AppointmentDetail;
+export default AppointmentDetails;

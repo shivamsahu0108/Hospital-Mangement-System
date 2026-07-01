@@ -1,33 +1,31 @@
 package com.hms.user.service;
 
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.hms.user.clients.ProfileClient;
+import com.hms.user.dto.MonthlyRoleCountDTO;
+import com.hms.user.dto.RegistrationCountsDTO;
 import com.hms.user.dto.Roles;
 import com.hms.user.dto.UserDto;
 import com.hms.user.entity.User;
 import com.hms.user.exception.HmsException;
 import com.hms.user.repository.UserRepository;
-import com.netflix.discovery.converters.Auto;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
-
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-    @Autowired
-    private ApiService apiService;
-    @Autowired
-    private ProfileClient profileClient;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    private final ProfileClient profileClient;
 
     @Override
     public void registerUser(UserDto userDto) throws HmsException {
@@ -69,5 +67,23 @@ public class UserServiceImpl implements UserService {
     public UserDto getUser(String email) throws HmsException {
         return userRepository.findByEmail(email).orElseThrow(() -> new HmsException("USER_NOT_FOUND")).toDTO();
 
+    }
+
+    @Override
+    public Long getProfile(Long userId) throws HmsException {
+        User user = userRepository.findById(userId).orElseThrow(() -> new HmsException("USER_NOT_FOUND"));
+        if (user.getRole().equals(Roles.DOCTOR)) {
+            return profileClient.getDoctor(user.getProfileId());
+        } else if (user.getRole().equals(Roles.PATIENT)) {
+            return profileClient.getPatient(user.getProfileId());
+        }
+        throw new HmsException("INVALID_USER_ROLE");
+    }
+
+    @Override
+    public RegistrationCountsDTO getMonthlyRegistrationCounts() throws HmsException {
+        List<MonthlyRoleCountDTO> doctorCounts = userRepository.countRegistrationsByRoleGroupedByMonth(Roles.DOCTOR);
+        List<MonthlyRoleCountDTO> patientCounts = userRepository.countRegistrationsByRoleGroupedByMonth(Roles.PATIENT);
+        return new RegistrationCountsDTO(doctorCounts, patientCounts);
     }
 }

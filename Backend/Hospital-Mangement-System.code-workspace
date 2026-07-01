@@ -1,0 +1,39 @@
+{
+  "folders": [
+    {
+      "name": "AppointmentMs",
+      "path": "AppointmentMs",
+    },
+    {
+      "name": "Eureka-Server",
+      "path": "Eureka-Server",
+    },
+    {
+      "name": "GatewayMS",
+      "path": "GatewayMS",
+    },
+    {
+      "name": "MediaMS",
+      "path": "MediaMS",
+    },
+    {
+      "name": "PharmacyMs",
+      "path": "PharmacyMs",
+    },
+    {
+      "name": "ProfileMs",
+      "path": "ProfileMs",
+    },
+    {
+      "name": "UserMs",
+      "path": "UserMs",
+    },
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.import.maven.enabled": true,
+    "java.import.gradle.enabled": true,
+    "editor.formatOnSave": true,
+    "spring-boot.dashboard.open": true,
+  },
+}

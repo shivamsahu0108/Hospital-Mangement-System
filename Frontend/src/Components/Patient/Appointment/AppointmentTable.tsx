@@ -482,13 +482,7 @@ const AppointmentTable: React.FC<AppointmentTableProps> = ({
                       {/* Doctor Column */}
                       <td className="py-4 px-6">
                         <Group gap="sm">
-                          <Avatar
-                            color="blue"
-                            radius="xl"
-                            alt={rowData.doctorName}
-                          >
-                            {rowData.doctorName?.charAt(0) || "D"}
-                          </Avatar>
+                          
                           <div>
                             <Text size="sm" fw={600} className="text-slate-800">
                               Dr. {rowData.doctorName}

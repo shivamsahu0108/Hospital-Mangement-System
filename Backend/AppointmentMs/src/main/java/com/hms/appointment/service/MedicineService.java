@@ -10,4 +10,6 @@ public interface MedicineService {
   public List<MedicineDTO> saveAllMedicines(List<MedicineDTO> medicineDTOList);
 
   public List<MedicineDTO> getAllMedicineByPrescriptionId(Long prescriptionId);
+
+  public List<MedicineDTO> getAllMedicineByPrescriptionIds(List<Long> prescriptionIds);
 }

@@ -1,4 +1,4 @@
-import { Avatar, Text } from "@mantine/core";
+import { Avatar, Loader, Text } from "@mantine/core";
 import {
   IconCalendarCheck,
   IconHeartbeat,
@@ -7,6 +7,9 @@ import {
 } from "@tabler/icons-react";
 import { useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
+import { useProfilePicture } from "../../../Hooks/useProfilePicture";
+import { useEffect } from "react";
+import { getUserProfile } from "../../../Service/UserService";
 
 const links = [
   {
@@ -24,7 +27,19 @@ const links = [
 
 const Sidebar = () => {
   const user = useSelector((state: any) => state.user);
-  
+  const {
+    profileImage: profilePicture,
+    isImageLoading,
+    fetchProfilePicture: getProfilePicture,
+  } = useProfilePicture();
+  useEffect(() => {
+    if (!user) return;
+    getUserProfile(user.id)
+      .then((data) => {
+        getProfilePicture(data);
+      })
+      .catch((err) => console.log(err));
+  }, []);
   return (
     <div className="h-full bg-dark w-64 shrink-0 flex flex-col items-center overflow-hidden">
       <div className="py-3 text-primary-400 flex gap-1 items-center mt-3 shrink-0">
@@ -35,15 +50,23 @@ const Sidebar = () => {
       <div className="flex flex-col gap-5 mt-16 w-full px-4 flex-1 overflow-y-auto">
         <div className="flex flex-col gap-1 items-center">
           <div className="p-1 bg-white rounded-full shadow-lg">
-            <Avatar
-              src="/avatar.png"
-              size="xl"
-              variant="filled"
-              className="rounded-full"
-              alt="it's me"
-            />
+            {isImageLoading ? (
+              <Loader size="xl" color="white" />
+            ) : (
+              <div className="p-1 bg-white rounded-full shadow-lg">
+                <Avatar
+                  src={profilePicture || "/avtar.png"}
+                  size="xl"
+                  variant="filled"
+                  className="rounded-full"
+                  alt="it's me"
+                />
+              </div>
+            )}
           </div>
-          <span className="font-medium text-light text-lg mt-2">{user.name}</span>
+          <span className="font-medium text-light text-lg mt-2">
+            {user.name}
+          </span>
           <Text c="dimmed" className="text-light" size="xs">
             {user.role}
           </Text>
@@ -56,8 +79,8 @@ const Sidebar = () => {
               key={link.url}
               className={({ isActive }) =>
                 `flex items-center gap-3 w-full font-medium px-4 py-4 rounded-lg transition-colors duration-200 ${
-                  isActive 
-                    ? "bg-primary-400 text-dark" 
+                  isActive
+                    ? "bg-primary-400 text-dark"
                     : "text-white hover:bg-gray-100 hover:text-dark"
                 }`
               }

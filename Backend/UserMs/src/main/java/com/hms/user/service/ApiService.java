@@ -1,18 +1,19 @@
 package com.hms.user.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import com.hms.user.dto.Roles;
 import com.hms.user.dto.UserDto;
 
+import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
 @Service
+
+@RequiredArgsConstructor
 public class ApiService {
-  @Autowired
-  private WebClient.Builder webClient;
+  private final WebClient.Builder webClient;
 
   public Mono<Integer> addProfile(UserDto userDto) {
     if (userDto.getRole().equals(Roles.DOCTOR)) {

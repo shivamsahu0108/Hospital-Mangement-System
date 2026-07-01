@@ -25,5 +25,4 @@ public class RecordDetails {
   private String followUpDate;
   private LocalDateTime createdAt;
 
-  
 }
