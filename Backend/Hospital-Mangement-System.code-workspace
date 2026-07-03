@@ -28,6 +28,10 @@
       "name": "UserMs",
       "path": "UserMs",
     },
+    {
+      "name": "Frontend",
+      "path": "../Frontend",
+    },
   ],
   "settings": {
     "java.configuration.updateBuildConfiguration": "automatic",

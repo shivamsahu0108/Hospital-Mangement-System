@@ -27,12 +27,17 @@ import PatientDashboardPage from "../Pages/Patient/DoctorDashboardPage";
 import DoctorPatientsChart from "../Components/Doctor/Dashboard/DoctorPatientsChart";
 import DoctorPatientPage from "../Pages/Patient/DoctorPatientPage";
 import DoctorPharmacyPage from "../Pages/Doctor/DoctorPharmacyPage";
+import HomePage from "../Pages/HomePage";
 
 const AppRoutes = () => {
   return (
     <div className="w-full h-full">
       <BrowserRouter>
         <Routes>
+          <Route
+            path="/"
+            element={<HomePage />}
+          />
           <Route
             path="/login"
             element={
